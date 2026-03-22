@@ -1,44 +1,37 @@
-
-from liner_regression import LinearRegression
 from metrices.classification import accuracy
-from metrices.regression import r_square
-
 import numpy as np
+
+from naive_bayes import NaiveBayes
+
 if __name__ == "__main__":
-    # Features (X)
+    # Training data
+    # Two classes:
+    # class 0 -> smaller values
+    # class 1 -> larger values
     X_train = np.array([
-        [1, 2],
-        [2, 1],
-        [3, 0],
-        [4, -1],
-        [5, -2]
+        [150, 50],
+        [160, 55],
+        [155, 53],
+        [170, 65],
+        [175, 70],
+        [180, 75]
     ], dtype=float)
 
-    # Labels (y)
-    y_train = np.array([
-        [2*1 - 3*2 + 5],
-        [2*2 - 3*1 + 5],
-        [2*3 - 3*0 + 5],
-        [2*4 - 3*(-1) + 5],
-        [2*5 - 3*(-2) + 5]
-    ], dtype=float)
+    y_train = np.array([0, 0, 0, 1, 1, 1])
 
-
-
+    # Test data
     X_test = np.array([
-        [6, -3],
-        [0, 4],
-        [-1, 2]
+        [158, 54],
+        [178, 72],
+        [165, 60]
     ], dtype=float)
 
-    y_test = np.array([
-        [2*6 - 3*(-3) + 5],
-        [2*0 - 3*4 + 5],
-        [2*(-1) - 3*2 + 5]
-    ], dtype=float)
+    y_test = np.array([0, 1, 0])
 
+    model = NaiveBayes()
+    model.fit(X_train, y_train)
 
-    model = LinearRegression()
-    model.fit(X_train,y_train)
-    print(model.predict(X_test))
-    print(model.evaluate(X_test,y_test,r_square))
+    y_pred = model.predict(X_test)
+
+    print("Predictions:", y_pred)
+    print("Accuracy:", accuracy(y_test, y_pred))
